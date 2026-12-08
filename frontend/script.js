@@ -1,6 +1,3 @@
-### 3. Файл `script.js`
-
-```javascript
 // 1. ИНИЦИАЛИЗАЦИЯ КАРТЫ ДАГЕСТАНА
 const map = L.map('map', { zoomControl: false }).setView([42.55, 47.15], 8);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
@@ -106,6 +103,7 @@ function executeSearch() {
         flyToCoords(42.9831, 47.5047, 'Где попробовать Даргинское чуду');
     } else if (val.includes('урбеч')) {
         showFact('Урбеч');
+        flyToCoords(42.5539, 46.7167, 'Водяные мельницы Хунзаха');
     } else if (val.includes('хинкал') || val.includes('еда') || val.includes('поесть')) {
         showFact('Хинкал');
         flyToCoords(42.9831, 47.5047, 'Этно-кафе Махачкалы');
@@ -163,3 +161,40 @@ const categoryData = {
 };
 
 function switchCategory(cat, btn) {
+document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+btn.classList.add('active');
+const data = categoryData[cat];
+document.getElementById('gridHeading').innerText = data.heading;
+const grid = document.getElementById('cardsGrid');
+grid.innerHTML = data.cards.map(c => <article class="grid-card ${c.color}" onclick="openModal('${c.title}', '${c.desc}', '${c.price}', [${c.coords[0]}, ${c.coords[1]}])"> <div class="card-top"> <span class="card-pill">${c.pill}</span> <span class="card-rating">${c.rate}</span> </div> <h3>${c.title}</h3> <p>${c.desc}</p> <div class="card-footer"> <span class="price">${c.price}</span> <span class="action-link">Подробнее →</span> </div> </article>).join('');
+}
+// 5. ПЕРЕКЛЮЧЕНИЕ ТЕМЫ (ДЕНЬ / НОЧЬ) И ЯЗЫКА (АБ)
+function toggleTheme() {
+document.body.classList.toggle('dark-theme');
+const isDark = document.body.classList.contains('dark-theme');
+document.getElementById('toggleThumb').innerText = isDark ? '🌙' : '☀️';
+}
+let currentLang = 'ru';
+function toggleLang() {
+currentLang = currentLang === 'ru' ? 'en' : 'ru';
+document.getElementById('langIndicator').innerText = currentLang.toUpperCase();
+document.querySelectorAll('[data-ru]').forEach(el => {
+el.innerText = el.getAttribute('data-' + currentLang);
+});
+}
+// 6. МОДАЛЬНОЕ ОКНО (ИСПРАВЛЕНА ПЕРЕДАЧА КООРДИНАТ)
+function openModal(title, desc, price, coords) {
+document.getElementById('modalTitle').innerText = title;
+document.getElementById('modalDesc').innerText = desc;
+document.getElementById('modalPrice').innerText = price;
+document.getElementById('modalMapBtn').onclick = () => {
+closeModal(null, true);
+flyToCoords(coords[0], coords[1], title);
+};
+document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(e, force) {
+if (force || (e && e.target.id === 'modalOverlay')) {
+document.getElementById('modalOverlay').classList.remove('open');
+}
+}
