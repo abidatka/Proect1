@@ -170,7 +170,7 @@ const grid = document.getElementById('cardsGrid');
 grid.innerHTML = '';
 data.cards.forEach(card => {
 const article = document.createElement('article');
-article.className = grid-card ${card.color};
+article.className = `grid-card ${card.color}`;
 article.onclick = () => openModal(card.title, card.desc, card.price, card.coords);
 article.innerHTML = `
 
@@ -215,7 +215,7 @@ function toggleLang() {
 currentLang = currentLang === 'ru' ? 'en' : 'ru';
 document.getElementById('langIndicator').innerText = currentLang.toUpperCase();
 document.querySelectorAll('[data-ru]').forEach(el => {
-el.innerText = el.getAttribute(data-${currentLang});
+el.innerText = el.getAttribute(`data-${currentLang}`);
 });
 const searchInput = document.getElementById('searchInput');
 searchInput.placeholder = currentLang === 'ru'
