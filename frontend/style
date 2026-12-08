@@ -1,33 +1,43 @@
-### 2. `style.css`
-
-```css
 :root {
-    /* Светлая тема (Этно-травертин и цвета макета) */
-    --bg-canvas: #FAF6E6;        /* Теплый кремово-травертиновый фон как на макете */
-    --bg-surface: #FFFFFF;
-    --bg-pill: #EFECE0;
-    --text-main: #1E2421;
-    --text-muted: #5C635E;
-    --border-subtle: rgba(30, 36, 33, 0.12);
+    /* Светлая тема: Дербентский камень, сулакская лазурь и ковровые краски */
+    --bg-canvas: #F3EFE6;
+    --bg-surface: #FAF8F3;
+    --bg-pill: #E8E2D5;
+    --text-main: #1F2421;
+    --text-muted: #5A605B;
+    --border-hard: #2B302C;
+    --border-subtle: rgba(31, 36, 33, 0.18);
 
-    /* Фирменные цвета из макета в благородном этно-исполнении */
-    --map-green: #3E6642;        /* Глубокий горный хвойный (левый блок карты) */
-    --btn-red: #B82925;          /* Киноварь / Кубачинский красный (кнопка АБ) */
-    --accent-blue: #2388C7;      
+    /* Природные и ремесленные акценты Дагестана */
+    --map-green: #2D4A38;         /* Хвоя горных склонов */
+    --btn-red: #9E2B25;           /* Гранат и киноварь */
+    --accent-blue: #246A82;       /* Вода Сулакского каньона */
 
-    /* Цвета 4 карточек с макета */
-    --card-berry: #C45B6E;       
-    --card-ochre: #F2A65A;       
-    --card-sky: #84CEDE;         
+    /* Цвета карточек маршрутов */
+    --card-berry: #8E3B46;        /* Натуральная марена (ковры) */
+    --card-ochre: #C98A4B;        /* Пески бархана Сарыкум */
+    --card-sky: #467D8E;          /* Бирюза озера Кезеной-Ам */
 }
 
 body.dark-theme {
-    --bg-canvas: #141816;
-    --bg-surface: #1E2421;
-    --bg-pill: #262E2A;
-    --text-main: #F5F2E8;
-    --text-muted: #A3ABA6;
-    --border-subtle: rgba(255, 255, 255, 0.1);
+    /* Тёмная тема: Ночной Кавказ и кубачинское серебро */
+    --bg-canvas: #151716;
+    --bg-surface: #1E2220;
+    --bg-pill: #282D2A;
+    --text-main: #EDE9DF;
+    --text-muted: #9BA19C;
+    --border-hard: #7A7468;
+    --border-subtle: rgba(237, 233, 223, 0.15);
+}
+
+body.dark-theme {
+    --bg-canvas: #141311;
+    --bg-surface: #1D1B18;
+    --bg-pill: #282520;
+    --text-main: #EFECE4;
+    --text-muted: #9E988C;
+    --border-hard: #8C8577;
+    --border-subtle: rgba(239, 236, 228, 0.18);
 }
 
 * {
@@ -37,24 +47,29 @@ body.dark-theme {
 }
 
 body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
     background-color: var(--bg-canvas);
+    /* Лёгкая текстура зернистости бумаги через радиальный паттерн */
+    background-image: radial-gradient(rgba(43, 41, 37, 0.06) 1px, transparent 0);
+    background-size: 18px 18px;
     color: var(--text-main);
-    transition: background-color 0.3s, color 0.3s;
+    transition: background-color 0.25s, color 0.25s;
     min-height: 100vh;
-    padding: 24px 32px;
+    padding: 28px 36px;
 }
 
 h1, h2, h3, h4 {
     font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
-/* Двухколоночная сетка строго по вашему макету */
+/* Двухколоночная журнальная сетка */
 .layout-wrapper {
-    max-width: 1400px;
+    max-width: 1380px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 44% 53%;
+    grid-template-columns: 43% 54%;
     gap: 3%;
     align-items: start;
 }
@@ -63,102 +78,107 @@ h1, h2, h3, h4 {
 .left-controls {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     margin-bottom: 18px;
 }
 
 .logo-box {
-    background-color: #6B786E;
-    color: #FFFFFF;
-    padding: 8px 16px;
-    border-radius: 10px;
+    background-color: var(--text-main);
+    color: var(--bg-canvas);
+    padding: 9px 18px;
+    border-radius: 2px;
+    border: 1px solid var(--border-hard);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+    font-family: 'Cormorant Garamond', serif;
     font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 0.5px;
+    font-size: 17px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
 }
 
 .lang-btn {
     background-color: var(--btn-red);
-    color: #FFFFFF;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 10px;
+    color: #FBF9F4;
+    border: 1px solid var(--border-hard);
+    padding: 9px 15px;
+    border-radius: 2px;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 6px;
-    box-shadow: 0 4px 10px rgba(184, 41, 37, 0.25);
-    transition: transform 0.2s;
+    box-shadow: 3px 3px 0px var(--border-hard);
+    transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.lang-btn:hover { transform: translateY(-1px); }
+.lang-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--border-hard);
+}
+
+.lang-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px var(--border-hard);
+}
 
 .lang-btn small {
-    background: rgba(255,255,255,0.2);
-    padding: 1px 5px;
-    border-radius: 4px;
-    font-size: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.4);
+    padding-left: 6px;
+    font-size: 11px;
 }
 
-/* Переключатель День / Ночь как в левом верхнем углу макета */
+/* Переключатель День / Ночь в строгом стиле тумблера */
 .theme-toggle {
-    width: 64px;
-    height: 32px;
-    background-color: #DCD8C8;
-    border-radius: 50px;
-    border: 2px solid rgba(0,0,0,0.08);
+    width: 60px;
+    height: 34px;
+    background-color: var(--bg-pill);
+    border-radius: 2px;
+    border: 1px solid var(--border-hard);
     position: relative;
     cursor: pointer;
-    padding: 2px;
+    padding: 3px;
     display: flex;
     align-items: center;
-    transition: background 0.3s;
-}
-
-body.dark-theme .theme-toggle {
-    background-color: #2E3833;
 }
 
 .toggle-thumb {
-    width: 24px;
-    height: 24px;
-    background: #FFF9D6;
-    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hard);
+    border-radius: 1px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    transition: transform 0.3s ease;
+    font-size: 12px;
+    transition: transform 0.25s ease;
 }
 
 body.dark-theme .toggle-thumb {
-    transform: translateX(32px);
-    background: #1B3B48;
+    transform: translateX(26px);
 }
 
-/* Карта (большой зеленый блок слева) */
+/* Карта в рамке картографа */
 .map-card {
     background-color: var(--map-green);
-    border-radius: 20px;
+    border: 1.5px solid var(--border-hard);
+    border-radius: 3px;
     padding: 10px;
     position: relative;
     height: 490px;
-    box-shadow: 0 16px 36px rgba(62, 102, 66, 0.2);
-    overflow: hidden;
+    box-shadow: 6px 6px 0px rgba(43, 41, 37, 0.18);
 }
 
 #map {
     width: 100%;
     height: 100%;
-    border-radius: 14px;
+    border: 1px solid var(--border-hard);
+    border-radius: 1px;
     z-index: 1;
 }
 
@@ -167,29 +187,30 @@ body.dark-theme .toggle-thumb {
     top: 20px;
     left: 20px;
     z-index: 1000;
-    background: rgba(250, 246, 230, 0.94);
-    padding: 5px;
-    border-radius: 50px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hard);
+    padding: 3px;
+    border-radius: 2px;
     display: flex;
-    gap: 4px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    gap: 2px;
 }
 
 .layer-chip {
     border: none;
     background: transparent;
-    padding: 6px 14px;
-    border-radius: 40px;
+    padding: 6px 13px;
+    border-radius: 1px;
     font-size: 12px;
     font-weight: 700;
-    color: #3E6642;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-main);
     cursor: pointer;
-    transition: all 0.2s;
 }
 
 .layer-chip.active {
-    background: #3E6642;
-    color: #FFFFFF;
+    background: var(--map-green);
+    color: #FBF9F4;
 }
 
 .map-status-bar {
@@ -198,58 +219,74 @@ body.dark-theme .toggle-thumb {
     left: 20px;
     right: 20px;
     z-index: 1000;
-    background: rgba(250, 246, 230, 0.95);
-    color: #1E2421;
-    padding: 10px 16px;
-    border-radius: 12px;
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--border-hard);
+    padding: 10px 14px;
+    border-radius: 2px;
     font-size: 12px;
-    font-weight: 600;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    font-weight: 500;
 }
 
-/* Блок этикета и словаря под картой */
+/* Блок этикета как страница из разговорника */
 .etiquette-card {
-    margin-top: 18px;
+    margin-top: 20px;
     background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 18px;
+    border: 1px solid var(--border-hard);
+    border-radius: 2px;
     padding: 18px 22px;
+    position: relative;
+}
+
+/* Декоративная двойная линия сверху */
+.etiquette-card::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    height: 2px;
+    border-top: 1px solid var(--border-subtle);
 }
 
 .etiquette-header {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     margin-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 8px;
 }
 
 .ornament {
     color: var(--btn-red);
-    font-size: 18px;
+    font-size: 16px;
 }
 
 .etiquette-header h4 {
-    font-size: 20px;
+    font-size: 21px;
     color: var(--text-main);
 }
 
 .phrases-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 12px;
+    margin-bottom: 12px;
 }
 
 .phrase-pill {
     background: var(--bg-pill);
+    border-left: 3px solid var(--map-green);
     padding: 8px 12px;
-    border-radius: 10px;
+    border-radius: 1px;
 }
 
 .phrase-pill strong {
     display: block;
-    font-size: 13px;
-    color: var(--map-green);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--text-main);
 }
 
 .phrase-pill span {
@@ -258,9 +295,10 @@ body.dark-theme .toggle-thumb {
 }
 
 .etiquette-tip {
-    font-size: 12px;
+    font-size: 12.5px;
     color: var(--text-muted);
-    line-height: 1.45;
+    line-height: 1.5;
+    font-style: italic;
 }
 
 /* --- ПРАВАЯ КОЛОНКА --- */
@@ -268,19 +306,21 @@ body.dark-theme .toggle-thumb {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 4px 12px 14px;
+    border-bottom: 1.5px solid var(--border-hard);
+    padding: 0 4px 12px;
+    margin-bottom: 20px;
 }
 
 .nav-tab {
     background: none;
     border: none;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 22px;
-    font-weight: 500;
-    color: var(--text-main);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--text-muted);
     cursor: pointer;
     position: relative;
-    padding-bottom: 4px;
+    padding: 2px 6px;
     transition: color 0.2s;
 }
 
@@ -290,32 +330,28 @@ body.dark-theme .toggle-thumb {
 }
 
 .nav-tab.active::after {
-    content: '';
+    content: '◆';
     position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--btn-red);
-    border-radius: 2px;
+    bottom: -19px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: var(--btn-red);
+    background: var(--bg-canvas);
+    padding: 0 4px;
 }
 
-/* Поисковая строка (точно как на вайрфрейме) */
+/* Строгая поисковая строка без «таблеток» */
 .search-wrapper {
     background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 50px;
-    padding: 6px 8px 6px 18px;
+    border: 1.5px solid var(--border-hard);
+    border-radius: 2px;
+    padding: 6px 6px 6px 16px;
     display: flex;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.04);
-    margin-bottom: 18px;
-}
-
-.search-icon {
-    font-size: 16px;
-    opacity: 0.7;
+    margin-bottom: 20px;
+    box-shadow: 4px 4px 0px rgba(43, 41, 37, 0.12);
 }
 
 .search-divider {
@@ -329,292 +365,197 @@ body.dark-theme .toggle-thumb {
     outline: none;
     background: transparent;
     width: 100%;
-    font-size: 15px;
+    font-size: 14px;
     color: var(--text-main);
 }
 
 .search-submit {
     background-color: var(--accent-blue);
-    color: #FFFFFF;
-    border: none;
-    padding: 8px 26px;
-    border-radius: 50px;
-    font-size: 14px;
-    font-weight: 600;
+    color: #FBF9F4;
+    border: 1px solid var(--border-hard);
+    padding: 9px 24px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
     cursor: pointer;
-    transition: background 0.2s, transform 0.1s;
+    transition: background 0.2s;
 }
 
 .search-submit:hover {
-    background-color: #1B72A8;
+    background-color: #1D4863;
 }
 
-/* Плашка с историческим фактом о еде / культуре */
+/* Историческая справка как архивная вырезка */
 .history-fact-box {
     background-color: var(--bg-surface);
-    border-left: 4px solid var(--card-ochre);
-    border-radius: 14px;
-    padding: 14px 18px;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    border: 1px solid var(--border-hard);
+    border-left: 5px solid var(--btn-red);
+    border-radius: 2px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
 }
 
 .fact-badge {
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
+    letter-spacing: 1px;
     color: var(--btn-red);
-    margin-bottom: 4px;
+    margin-bottom: 5px;
 }
 
 .history-fact-box h3 {
-    font-size: 20px;
-    margin-bottom: 4px;
+    font-size: 23px;
+    margin-bottom: 6px;
 }
 
 .history-fact-box p {
-    font-size: 13px;
+    font-size: 13.5px;
     color: var(--text-muted);
-    line-height: 1.45;
+    line-height: 1.5;
 }
 
-/* Последние запросы (3 цветные карточки со скроллом) */
+/* Последние запросы */
 .recent-section {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 }
 
 .section-label {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     color: var(--text-muted);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 .recent-carousel {
     display: flex;
-    gap: 12px;
+    gap: 14px;
     overflow-x: auto;
     padding-bottom: 10px;
 }
 
-.recent-carousel::-webkit-scrollbar {
-    height: 6px;
-}
-
-.recent-carousel::-webkit-scrollbar-track {
-    background: rgba(0,0,0,0.06);
-    border-radius: 10px;
-}
-
-.recent-carousel::-webkit-scrollbar-thumb {
-    background: #B8B2A2;
-    border-radius: 10px;
-}
-
 .recent-card {
     min-width: 195px;
-    flex: 1;
-    border-radius: 14px;
     padding: 14px 16px;
-    color: #1E2421;
+    border: 1.5px solid var(--border-hard);
+    border-radius: 2px;
+    color: #FBF9F4;
     cursor: pointer;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    min-height: 115px;
-    transition: transform 0.2s, box-shadow 0.2s;
+    gap: 4px;
+    box-shadow: 3px 3px 0px var(--border-hard);
+    transition: transform 0.15s;
 }
 
 .recent-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    transform: translate(-2px, -2px);
 }
-
-.recent-card.card-berry { color: #FFFFFF; }
 
 .recent-tag {
     font-size: 10px;
-    font-weight: 700;
     text-transform: uppercase;
+    letter-spacing: 0.8px;
     opacity: 0.85;
 }
 
 .recent-card strong {
-    font-size: 16px;
-    margin: 4px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
 }
 
 .recent-card small {
     font-size: 11px;
     opacity: 0.9;
 }
-
-/* Белая плашка-заголовок «Экскурсии по Дагестану» */
+/* Заголовок секции экскурсий */
 .section-banner {
-    background-color: var(--bg-surface);
-    border-radius: 12px;
-    padding: 10px 20px;
-    text-align: center;
-    margin-bottom: 16px;
-    border: 1px solid var(--border-subtle);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+border-top: 1.5px solid var(--border-hard);
+border-bottom: 1.5px solid var(--border-hard);
+padding: 10px 0;
+margin-bottom: 18px;
+display: flex;
+align-items: center;
+justify-content: space-between;
 }
-
 .section-banner h2 {
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--text-main);
+font-size: 28px;
+letter-spacing: 0.3px;
 }
-
-/* Сетка 2x2 из 4 крупных карточек (в цветах вашего макета) */
+/* Сетка карточек экскурсий */
 .excursions-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 16px;
 }
-
 .grid-card {
-    border-radius: 18px;
-    padding: 20px;
-    min-height: 190px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+padding: 18px 20px;
+border: 1.5px solid var(--border-hard);
+border-radius: 2px;
+color: #FBF9F4;
+cursor: pointer;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+min-height: 205px;
+box-shadow: 4px 4px 0px var(--border-hard);
+transition: transform 0.15s, box-shadow 0.15s;
 }
-
 .grid-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 24px rgba(0,0,0,0.14);
+transform: translate(-2px, -2px);
+box-shadow: 6px 6px 0px var(--border-hard);
 }
-.card-berry {
-background-color: var(--card-berry);
-color: #FFFFFF;
-}
-.card-sky {
-background-color: var(--card-sky);
-color: #14282E;
-}
-.card-ochre {
-background-color: var(--card-ochre);
-color: #24190E;
-}
+.card-berry { background-color: var(--card-berry); }
+.card-ochre { background-color: var(--card-ochre); color: #1C1B19; }
+.card-sky   { background-color: var(--card-sky); }
 .card-top {
 display: flex;
 justify-content: space-between;
 align-items: center;
-font-size: 12px;
+font-size: 11px;
 font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.6px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+padding-bottom: 8px;
+margin-bottom: 10px;
 }
-.card-pill {
-background: rgba(255,255,255,0.25);
-padding: 4px 10px;
-border-radius: 20px;
+.card-ochre .card-top {
+border-bottom-color: rgba(28, 27, 25, 0.2);
 }
 .grid-card h3 {
-font-size: 24px;
-line-height: 1.15;
-margin: 10px 0 6px;
+font-size: 22px;
+line-height: 1.2;
+margin-bottom: 8px;
 }
 .grid-card p {
 font-size: 13px;
-opacity: 0.9;
-line-height: 1.4;
+line-height: 1.45;
+opacity: 0.92;
+margin-bottom: 14px;
 }
 .card-footer {
 display: flex;
 justify-content: space-between;
 align-items: center;
-margin-top: 14px;
+border-top: 1px solid rgba(255, 255, 255, 0.25);
 padding-top: 10px;
-border-top: 1px solid rgba(0,0,0,0.1);
 font-weight: 700;
 font-size: 14px;
 }
-.card-berry .card-footer {
-border-top-color: rgba(255,255,255,0.2);
+.card-ochre .card-footer {
+border-top-color: rgba(28, 27, 25, 0.2);
 }
-/* Модальное окно */
-.modal-overlay {
-position: fixed;
-inset: 0;
-background: rgba(0,0,0,0.55);
-display: none;
-align-items: center;
-justify-content: center;
-z-index: 2000;
-padding: 20px;
-}
-.modal-overlay.open {
-display: flex;
-}
-.modal-card {
-background: var(--bg-surface);
-color: var(--text-main);
-max-width: 480px;
-width: 100%;
-border-radius: 22px;
-padding: 28px;
-position: relative;
-box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-}
-.modal-close {
-position: absolute;
-top: 18px;
-right: 18px;
-background: var(--bg-pill);
-border: none;
-width: 32px;
-height: 32px;
-border-radius: 50%;
-cursor: pointer;
-font-weight: 700;
-}
-.modal-tag {
-font-size: 11px;
-font-weight: 700;
-color: var(--btn-red);
-text-transform: uppercase;
-}
-.modal-card h2 {
-font-size: 28px;
-margin: 6px 0 12px;
-}
-.modal-card p {
-font-size: 14px;
-color: var(--text-muted);
-line-height: 1.55;
-margin-bottom: 20px;
-}
-.modal-actions {
-display: flex;
-justify-content: space-between;
-align-items: center;
-}
-.modal-price {
-font-size: 20px;
-font-weight: 700;
-}
-.btn-map-focus {
-background: var(--map-green);
-color: white;
-border: none;
-padding: 10px 20px;
-border-radius: 50px;
-font-weight: 600;
-cursor: pointer;
-}
-@media (max-width: 1024px) {
+/* Адаптив под мобильные */
+@media (max-width: 960px) {
 .layout-wrapper {
 grid-template-columns: 1fr;
 }
-.map-card {
-height: 380px;
+.excursions-grid {
+grid-template-columns: 1fr;
 }
-}
-@media (max-width: 600px) {
-body { padding: 14px; }
-.excursions-grid { grid-template-columns: 1fr; }
-.nav-tab { font-size: 18px; }
 }
